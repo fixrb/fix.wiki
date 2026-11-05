@@ -85,11 +85,11 @@ This architectural distinction profoundly influences development approaches:
 
 ## See Also
 
+- [Design Decisions](Design-Decisions) — how this separation shaped Fix 1: a specification is data, built once; `match?` follows the contract of Matchi
+- [Architecture](Architecture) — the gems that write, judge and run a specification
 - [Getting Started](Getting-Started)
-- [Writing Specifications](Writing-Specifications)
-- [Test Execution](Test-Execution)
 
 ## References
 
-- [Fix Documentation](https://rubydoc.info/github/fixrb/fix/)
-- [Fix GitHub Repository](https://github.com/fixrb/fix)
+- [The guide of Fix](https://fixrb.dev/gems/fix/v1/)
+- [Fix README](https://github.com/fixrb/fix#readme) and [API documentation](https://rubydoc.info/gems/fix)

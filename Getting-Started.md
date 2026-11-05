@@ -1,75 +1,45 @@
-# Getting Started with Fix
+# Getting Started
 
-Fix is a testing framework that separates specifications from test execution. This guide will help you start using Fix in your Ruby projects.
+The guide on fixrb.dev is where Fix is taught, page by page, with examples whose output is checked on every build of the site: **[fixrb.dev/gems/fix/v1/getting-started/](https://fixrb.dev/gems/fix/v1/getting-started/)**.
 
-## Installation
-
-```ruby
-# In your Gemfile
-gem "fix", ">= 1.0.0.beta10"
-```
-
-Then run:
-```sh
-bundle install
-```
-
-## Your First Test
+The shortest version, for the impatient:
 
 ```ruby
-# test.rb
+# Gemfile
+gem "fix"
+```
+
+```ruby
+# duck_fix.rb
 require "fix"
 
-# Write a specification
-Fix :HelloWorld do
-  it MUST eq "Hello, World!"
+class Duck
+  def walk = "Klop klop!"
+  def swim = "Swoosh..."
 end
 
-# Test an implementation
-Fix[:HelloWorld].test { "Hello, World!" }
-```
+Fix :Duck do
+  on :walk do
+    it MUST eq "Klop klop!"
+  end
 
-Run it:
-```sh
-ruby test.rb
-```
+  on :swim do
+    it MUST eq "Swoosh..."
+  end
 
-## Core Concepts
-
-### Specifications
-
-Fix uses requirement levels to define expectations:
-```ruby
-Fix :Number do
-  it MUST eq 42        # Required
-  it SHOULD be_even    # Recommended
-  it MAY be_positive   # Optional
-end
-```
-
-### Method Chaining
-
-Test methods using the `on` keyword:
-```ruby
-Fix :Calculator do
-  on(:new, 2) do        # Calculator.new(2)
-    on(:add, 3) do      # .add(3)
-      it MUST be 5      # Assert result
-    end
+  on :speak do
+    it MAY eq "Quaaaaaack!"
   end
 end
 
-Fix[:Calculator].test { Calculator }
+exit(Fix[:Duck].test { Duck.new })
 ```
 
-## Next Steps
+```text
+$ ruby duck_fix.rb
+duck_fix.rb:11: Success: expected "Klop klop!" to eq "Klop klop!"
+duck_fix.rb:15: Success: expected "Swoosh..." to eq "Swoosh..."
+duck_fix.rb:19: Info: NoMethodError: undefined method 'speak' for an instance of Duck
+```
 
-- Learn about [Testing Semantics](Testing-Semantics) to understand Fix's design philosophy
-- See [available matchers](https://rubydoc.info/github/fixrb/fix/) for writing specifications
-- Check the [examples directory](https://github.com/fixrb/fix/tree/main/examples) for more use cases
-
-## See Also
-
-- [Full Documentation](https://rubydoc.info/github/fixrb/fix/)
-- [Writing Specifications](Writing-Specifications)
-- [Test Execution](Test-Execution)
+Fix requires Ruby 3.3 or later on a system with `fork`. From here, the guide takes over: [writing specifications](https://fixrb.dev/gems/fix/v1/writing-specifications/), the [matchers](https://fixrb.dev/gems/fix/v1/matchers/), [running them](https://fixrb.dev/gems/fix/v1/running-specifications/) with the `fix` command, and [coming from RSpec](https://fixrb.dev/gems/fix/v1/coming-from-rspec/). The [README](https://github.com/fixrb/fix#readme) is the reference, and this wiki explains the [why](Design-Decisions).
