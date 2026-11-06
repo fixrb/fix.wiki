@@ -116,7 +116,7 @@ A negation swaps the first two columns. A success, a warning and an info pass; a
 
 ## Tests written by hand, and a README that runs
 
-**Decision.** The tests of Fix are a flat list of `raise unless …` checks, each a sentence, with no framework; coverage is 100 % of lines and branches on Ruby 3.3, 3.4 and 4.0, and the suite runs in CI on Linux and macOS, the two kernels that fork; every Ruby example of the README is run by `test/test_readme.rb` as a file, and its output compared to the text block that follows it.
+**Decision.** The tests of Fix are a flat list of `raise unless …` checks, each a sentence, with no framework; coverage is 100 % of lines and branches on Ruby 3.3, 3.4 and 4.0, and the suite runs in CI on Linux and macOS, two systems with `fork`; every Ruby example of the README is run by `test/test_readme.rb` as a file, and its output compared to the text block that follows it.
 
 **Why.** The ecosystem before 1.0 had about a thousand lines of code for twenty thousand lines of generated tests, a ratio nobody could read and therefore nobody could trust. A test that is a sentence can be read as a specification of the library. A README that is executed cannot drift from the code, which is the failure mode of every other document, including the pages of this wiki.
 
