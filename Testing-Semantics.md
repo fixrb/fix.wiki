@@ -92,4 +92,4 @@ This architectural distinction profoundly influences development approaches:
 ## References
 
 - [The guide of Fix](https://fixrb.dev/gems/fix/v1/)
-- [Fix README](https://github.com/fixrb/fix#readme) and [API documentation](https://rubydoc.info/gems/fix)
+- [Fix README](https://github.com/fixrb/fix#readme) and [API documentation](https://gemdocs.org/gems/fix/latest/)

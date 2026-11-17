@@ -19,4 +19,4 @@
 
 - [Guide](https://fixrb.dev/gems/fix/v1/)
 - [README](https://github.com/fixrb/fix#readme)
-- [API](https://rubydoc.info/gems/fix)
+- [API](https://gemdocs.org/gems/fix/latest/)

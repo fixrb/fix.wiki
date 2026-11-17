@@ -22,7 +22,7 @@ Fix is documented in three places, and this wiki is a fourth that does not repea
 |---|---|
 | Learn Fix, page by page, with examples whose output is checked | The guide: [fixrb.dev/gems/fix/v1/](https://fixrb.dev/gems/fix/v1/) |
 | Look something up: the words, the matchers, the outcomes, the processes | The [README](https://github.com/fixrb/fix#readme), every example of which is run by the test suite |
-| Read the API of a class or a method | [YARD documentation](https://rubydoc.info/gems/fix) |
+| Read the API of a class or a method | [YARD documentation](https://gemdocs.org/gems/fix/latest/) |
 | Understand *why* Fix is made the way it is, and how its gems fit together | This wiki |
 
 ## Pages
